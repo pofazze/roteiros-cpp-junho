@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roteiros Orgânicos · 2º Desafio CPP · 20 dias</title>
+<style>
+  :root{--bg:#0a0a0c;--bg2:#121216;--card:#15151b;--line:#26262f;--gold:#C8A24B;--gold2:#E8C874;--txt:#ECECEC;--mut:#9a9aa5;--red:#D6705B;--grn:#6FBF8B;--blu:#5BA8D6;--pur:#b08bd6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px 90px}
+  header{padding:38px 16px 20px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0%, rgba(200,162,75,.12), transparent 60%)}
+  .kicker{letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase;font-weight:700}
+  h1{font-size:27px;margin:10px 0 6px;letter-spacing:-.5px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--mut);font-size:13px;max-width:560px;margin:0 auto}
+  .filters{position:sticky;top:0;z-index:10;padding:10px 0 8px;background:rgba(10,10,12,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-bottom:6px}
+  .frow{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:4px 0}
+  .frow button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .frow button.on{background:var(--gold);color:#0a0a0c;border-color:var(--gold)}
+  .frow.wk button.on{background:var(--blu);color:#06121b;border-color:var(--blu)}
+  .phase{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:800;margin:40px 0 0;padding:8px 0;border-top:2px solid var(--gold);display:block}
+  .phase small{display:block;color:var(--mut);font-weight:400;letter-spacing:.04em;text-transform:none;font-size:12px;margin-top:3px}
+  .day{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:28px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-weight:700}
+  .reel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:13px 0}
+  .reel.patrick{border-left:4px solid var(--gold)}
+  .reel.mateus{border-left:4px solid var(--blu)}
+  .reel.dupla{border-left:4px solid var(--pur)}
+  .who{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:4px}
+  .who.patrick{background:rgba(200,162,75,.15);color:var(--gold2)}
+  .who.mateus{background:rgba(91,168,214,.15);color:var(--blu)}
+  .who.dupla{background:rgba(176,139,214,.15);color:var(--pur)}
+  .reel h3{font-size:16px;color:#fff;margin:8px 0 12px}
+  .blk{margin:9px 0;font-size:16px;line-height:1.55}
+  .blk .tag{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin-bottom:1px}
+  .t-gancho{color:var(--red)} .t-ferida{color:#d99} .t-virada{color:var(--gold)} .t-prova{color:var(--grn)} .t-cta{color:var(--gold2)}
+  .blk b{color:#fff}
+  .line{display:block;margin:7px 0;font-size:15.5px;line-height:1.55}
+  .line .nm{color:var(--gold2);font-weight:800;font-size:13px}
+  .onscreen{background:var(--bg2);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:13px;color:var(--mut)}
+  .onscreen b{color:var(--txt)}
+  .legenda{background:#0e1411;border:1px solid #1f3a2b;border-radius:10px;padding:12px;margin-top:10px;font-size:13.5px;position:relative}
+  .legenda .lbl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grn);font-weight:800;margin-bottom:5px}
+  .legenda .cap{color:#dfe7e1}
+  .copy{position:absolute;top:10px;right:10px;background:#1f3a2b;color:var(--grn);border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer}
+  .warn{background:rgba(214,112,91,.1);border:1px solid rgba(214,112,91,.4);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12.5px;color:#e8b3a6}
+  .stories{counter-reset:s}
+  .stories div{padding:8px 0 8px 30px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+  .stories div:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;background:var(--gold);color:#0a0a0c;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  footer{text-align:center;color:var(--mut);font-size:12px;margin-top:46px;padding-top:18px;border-top:1px solid var(--line)}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Mentoria Cirurgião Particular Premium</div>
+  <h1>Roteiros Orgânicos · 20 dias</h1>
+  <p class="sub">2º Desafio (28/jun–02/jul) · 2 reels/dia · tese <b>permissão pra cobrar</b> · CTA = círculo Close Friends. Pronto pra gravar.</p>
+</header>
+<div class="wrap">
+<div class="filters">
+  <div class="frow ppl">
+    <button class="on" data-f="all">Todos</button>
+    <button data-f="patrick">🎬 Patrick</button>
+    <button data-f="mateus">🎬 Mateus</button>
+    <button data-f="dupla">🤝 Dupla</button>
+  </div>
+  <div class="frow wk">
+    <button class="on" data-w="all">Todas semanas</button>
+    <button data-w="s1">S1 Atrair</button>
+    <button data-w="s2">S2 Provar</button>
+    <button data-w="s3">S3 Convidar</button>
+  </div>
+</div>
+
+<!-- ============ SEMANA 1 ============ -->
+<span class="phase">Semana 1 · Atrair<small>08–14/jun · abrir as feridas · CTA: entrar no círculo (sem anunciar o desafio ainda)</small></span>
+
+<div class="day">08/06 · Segunda</div>
+<div class="reel patrick" data-who="patrick" data-wk="s1">
+  <span class="who patrick">🎬 Patrick · Contraintuitivo · 🦉 Gavião</span>
+  <h3>"Manda preço por PDF? Já perdeu o paciente."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Se você manda o preço da sua cirurgia por PDF, você já perdeu o paciente — e nem percebeu.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Eu já vi isso em mais de 100 consultórios. O cirurgião é excelente, opera lindo, mas na hora de falar o valor ele foge: manda um PDF, deixa a secretária resolver, some do WhatsApp. E o paciente sente o medo na sua voz — porque preço que vem por PDF é preço de quem tem vergonha de cobrar.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Paciente não compra o procedimento. Ele compra a segurança de quem vai abrir o corpo dele. E ninguém confia a própria vida a quem tem medo de dizer quanto cobra.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Os cirurgiões que mais faturam que eu conheço não são os melhores tecnicamente. São os que olham no olho e falam o valor sem pedir desculpa.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você travou agora, comenta <b>EU QUERO</b> que eu te coloco no círculo dos Melhores Amigos do perfil — é onde eu abro, antes de todo mundo, como o cirurgião destrava isso.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"PDF de preço = medo na sua voz"</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Preço não some o paciente. Medo, sim. 🎯 Se você terceiriza ou esconde o seu valor, esse é o primeiro passo da virada. Comenta EU QUERO que eu te levo pro círculo. #cirurgiao #medicina #consultorioparticular</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s1">
+  <span class="who mateus">🎬 Mateus · Maior Erro · 🦅 Urubu</span>
+  <h3>"Meu maior erro: deixar a secretária falar meu preço."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>O maior erro que eu cometi como cirurgião — e que talvez você cometa agora — foi deixar a secretária falar o meu preço por mim.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Eu achava elegante. "Não pega bem médico falar de dinheiro." O paciente perguntava o valor, eu desviava, e a recepção dizia um número que eu mesmo tinha vergonha de falar. Resultado? O paciente sumia. E eu culpava o preço.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Demorei pra entender: não era o preço. Era que ninguém ali defendia o valor — porque eu, o dono do valor, não aparecia pra defender.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>No dia em que eu mesmo passei a olhar o paciente e explicar o porquê daquele investimento, minha taxa de fechamento mudou. Mesmo preço. Outra postura.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você terceiriza o seu preço, comenta <b>EU QUERO</b> — montei um círculo de melhores amigos onde eu mostro, de médico pra médico, como virei essa chave.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Quem defende o seu valor é você."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Não é a secretária que vende a sua cirurgia. É a sua postura. 👨‍⚕️ De médico pra médico: comenta EU QUERO que eu te coloco no círculo. #cirurgiao #medico #gestaodeconsultorio</div></div>
+</div>
+
+<div class="day">09/06 · Terça</div>
+<div class="reel patrick" data-who="patrick" data-wk="s1">
+  <span class="who patrick">🎬 Patrick · Direto/pra quem é · 🦆 Pato</span>
+  <h3>"Esse vídeo é pro cirurgião que ninguém na cidade conhece."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Esse vídeo é pra um tipo específico de cirurgião. Pra você, que é excelente — e que ninguém na sua cidade sabe que existe.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Você estudou mais que todo mundo, opera melhor que a média, e mesmo assim te conhecem pela lista do convênio, pelo número do CRM. Você olha pro lado, vê os colegas todos iguais, e acha que é normal. Não é normal. É invisibilidade.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Tem uma frase que eu não esqueço: o seu ovo é 15 vezes mais nutritivo — mas é a galinha que cacareja. Você produz o melhor da cidade e fica calado. Aí o paciente vai pro que aparece, não pro que é bom.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Aparecer não é vaidade. É responsabilidade. Cada paciente que não te encontra é uma vida que você deixou de cuidar.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você se reconheceu, comenta <b>EU QUERO</b>. Vou abrir no círculo como o cirurgião invisível vira referência na própria cidade.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Ovo nutritivo. Galinha calada."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Ser bom e ninguém saber não é humildade — é invisibilidade. E ela custa pacientes. Comenta EU QUERO. #cirurgiao #autoridademedica #medicina</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s1">
+  <span class="who mateus">🎬 Mateus · Contraintuitivo · 🦉</span>
+  <h3>"Cobrar caro não afasta paciente. Afasta o errado."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Todo mundo me dizia: "se você cobrar caro, vai afastar paciente." Mentira. Cobrar caro afasta o paciente errado.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Quando eu cobrava pouco, minha agenda vivia cheia — de gente que pechinchava, faltava, questionava tudo e dava trabalho. Eu trabalhava o dobro pra ganhar a metade. Exausto.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Quando ajustei meu valor pro que eu realmente entrego, veio o contrário do que me prometeram: pacientes melhores. Que confiavam, seguiam orientação, valorizavam. Menos volume, mais resultado, mais respeito.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Preço baixo não enche agenda de paciente bom — enche de quem não te valoriza. O preço certo é um filtro.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Comenta <b>EU QUERO</b> que eu te adiciono no círculo — mostro de médico pra médico como fiz esse ajuste sem perder paciente.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"O preço certo é um filtro."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Preço não é só dinheiro. É filtro. Cobre o que vale e veja quem fica. 👨‍⚕️ Comenta EU QUERO. #cirurgiao #medicoempreendedor #consultorio</div></div>
+</div>
+
+<div class="day">10/06 · Quarta</div>
+<div class="reel patrick" data-who="patrick" data-wk="s1">
+  <span class="who patrick">🎬 Patrick · Autoridade/Promessa · 🦉 Gavião</span>
+  <h3>"Vi consultório ir de 30k pra 120k. Não foi marketing."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Eu já vi um consultório sair de 30 mil pra 120 mil por mês. E o que mudou não foi marketing.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Todo cirurgião que me procura acha que o problema é divulgação. "Patrick, me arruma mais paciente." Mas eu olho a operação e o problema quase nunca é falta de paciente. É o que acontece quando o paciente chega: preço apresentado com medo, desconto na primeira objeção, valor dado de graça na consulta.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Esse consultório que quadruplicou não trouxe mais gente. Ele passou a converter melhor quem já entrava pela porta e a cobrar o que de fato vale. Mesma cidade, mesmo médico, mesma especialidade.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Faturamento de consultório raramente é problema de topo de funil. É problema de postura e de método na hora de cobrar.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Quer ver como isso funciona por dentro? Comenta <b>EU QUERO</b> e entra no meu círculo de melhores amigos.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"30k → 120k. Sem trazer mais paciente."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">O gargalo do seu faturamento provavelmente não é a divulgação. É o que acontece depois que o paciente entra. Comenta EU QUERO. #faturamentomedico #cirurgiao #gestaomedica</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s1">
+  <span class="who mateus">🎬 Mateus · Maior Erro · 🦆 Pato</span>
+  <h3>"Meu ovo era mais nutritivo, mas a galinha do lado cacarejava."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Por anos eu fui o cirurgião que fazia o melhor trabalho da cidade — e o que menos aparecia. E achava isso uma virtude.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>"Humildade", eu chamava. Não falava dos meus resultados, não mostrava nada, deixava o trabalho falar por si. Só que o trabalho não fala sozinho. Enquanto eu me calava, colega com metade da minha técnica lotava a agenda — só porque aparecia.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Aí eu entendi: o meu ovo era mais nutritivo, mas era a galinha do lado que cacarejava. Aparecer não é se exibir. É deixar o paciente certo te encontrar.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>No dia em que comecei a mostrar o que eu fazia, com verdade e sem novela, os pacientes certos passaram a chegar já confiando em mim.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você é o cirurgião do ovo nutritivo que vive calado, comenta <b>EU QUERO</b> — te coloco no círculo onde eu mostro como saí do silêncio.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"O trabalho não fala sozinho."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Esperei anos pra ser 'descoberto'. Não funciona assim. 👨‍⚕️ Comenta EU QUERO. #cirurgiao #medicina #marketingmedico</div></div>
+</div>
+
+<div class="day">11/06 · Quinta</div>
+<div class="reel patrick" data-who="patrick" data-wk="s1">
+  <span class="who patrick">🎬 Patrick · Contraintuitivo · 🦅 Urubu</span>
+  <h3>"Há quantos anos você diz 'ano que vem eu saio'?"</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Me responde com sinceridade: há quantos anos você diz que "ano que vem" vai sair do convênio?</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Conheço cirurgião que fala isso há 5 anos. Há 10. Há 20. A agenda tá lotada, ele opera o mês inteiro, e no fim o dinheiro cai e some — ele praticamente paga pra trabalhar. Mas tá tudo "sob controle", porque agenda cheia anestesia.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Esse é o cirurgião mais difícil de salvar. Não é o que tá quebrado — é o que tá ocupado demais pra perceber que tá preso numa jaula de ouro. O sucesso aparente é a própria armadilha.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>O "ano que vem" não chega sozinho. Ele só chega quando você decide que esse foi o último ano que você se enganou.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se esse "ano que vem" já passou da conta, comenta <b>EU QUERO</b>. Vou abrir no círculo o caminho de quem finalmente sai.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Há quantos anos é 'ano que vem'?"</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">A agenda cheia te anestesia. O 'ano que vem' nunca chega sozinho. Decide hoje. Comenta EU QUERO. #cirurgiao #saiadoconvenio #medicina</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s1">
+  <span class="who mateus">🎬 Mateus · Direto/pra quem é · 🦉 Gavião</span>
+  <h3>"Pra você que cobra particular mas sempre dá um descontinho."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Esse é pra você que já cobra particular — mas no fim sempre dá um descontinho.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Você até fala o valor. Mas o paciente faz aquela cara, dá aquele silêncio, e você se ouve dizendo: "mas a gente faz um preço especial". Eu fiz isso mil vezes. Pra não perder. Pra não parecer caro. Pra não criar climão.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Cada desconto desse é você dizendo, sem perceber: "eu também não acredito que valho isso". O paciente sente. E o que era pra fechar a venda derruba a sua autoridade.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>No dia em que parei de dar desconto e aprendi a defender o valor, fechei mais — não menos. Firmeza no preço é sinal de firmeza no bisturi.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você é do desconto automático, comenta <b>EU QUERO</b> — te levo pro círculo onde mostro como segurar o valor sem perder o paciente.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Desconto = 'eu também não acredito que valho'."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">O desconto automático não fecha venda. Derruba autoridade. 👨‍⚕️ Comenta EU QUERO. #cirurgiao #precificacao #consultorioparticular</div></div>
+</div>
+
+<div class="day">12/06 · Sexta · 🤝 Collab</div>
+<div class="reel dupla" data-who="dupla" data-wk="s1">
+  <span class="who dupla">🤝 Patrick + Mateus · Janela</span>
+  <h3>"Te deram o chamado. E um voto de pobreza junto."</h3>
+  <div class="line"><span class="nm">Patrick:</span> Mateus, deixa eu te perguntar o que eu pergunto pra todo cirurgião: quem te ensinou que falar de dinheiro é feio?</div>
+  <div class="line"><span class="nm">Mateus:</span> Cara… foram os professores que eu mais admirava. Na faculdade. "Médico de verdade não pensa em dinheiro. Quem ama a medicina não cobra." Eu engoli isso inteiro.</div>
+  <div class="line"><span class="nm">Patrick:</span> E é por isso que é tão forte. Não foi um inimigo qualquer que plantou essa crença. Foram as pessoas que você mais respeitava. Te deram o chamado — e enfiaram um voto de pobreza junto.</div>
+  <div class="line"><span class="nm">Mateus:</span> Exato. E ninguém separa as duas coisas. Você passa a achar que pra honrar a medicina tem que sofrer no boleto.</div>
+  <div class="line"><span class="nm">Patrick:</span> É mentira. Dá pra ser um médico extraordinário E próspero. Uma coisa não trai a outra. Aliás, médico quebrado cuida pior — porque tá preocupado com a própria conta.</div>
+  <div class="line"><span class="nm">Mateus:</span> A gente não tá aqui pra atacar o seu chamado. A gente tá aqui pra libertar o seu chamado daquele voto de pobreza que coraram junto.</div>
+  <div class="line"><span class="nm">CTA (Patrick):</span> Se isso mexeu com você, comenta <b>EU QUERO</b>. A gente abriu um círculo de melhores amigos — é de lá que essa conversa continua, mais fundo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Te deram o chamado. E um voto de pobreza junto."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">A crença de que 'médico não cobra' foi plantada por quem você mais admirava. Por isso é tão difícil de largar. Hoje a gente liberta. Comenta EU QUERO. #medicina #cirurgiao #permissaoparacobrar</div></div>
+</div>
+
+<div class="day">13/06 · Sábado</div>
+<div class="reel patrick" data-who="patrick" data-wk="s1">
+  <span class="who patrick">🎬 Patrick · Case de mentorado · 🦉 Gavião</span>
+  <h3>"Não era a cidade. Era a postura."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Deixa eu te contar de um cirurgião que eu acompanho. Cirurgião excelente, interior do Brasil. Há 6 meses, dava desconto em tudo.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Ele me dizia: "Patrick, se eu cobrar o que eu quero, ninguém na minha cidade paga." A crença de que o problema era a cidade, o paciente, o mercado — nunca a postura.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>A gente não mexeu na técnica dele — já era excelente. Mexeu na forma de apresentar o valor e na postura de defender o preço. o jogo virou.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>O paciente que "não pagava" sempre existiu na cidade dele. Ele é que não estava se apresentando como alguém que valia aquilo.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Esse tipo de virada eu mostro por dentro no círculo. Comenta <b>EU QUERO</b>.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Não era a cidade. Era a postura."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">O paciente que 'não paga' quase sempre existe — falta o médico se posicionar como quem vale aquilo. Comenta EU QUERO. #cirurgiao #casereal #medicina</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s1">
+  <span class="who mateus">🎬 Mateus · Contraintuitivo · 🦆 Pato</span>
+  <h3>"A humildade que te mantém invisível não é virtude. É prejuízo."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Vou falar uma coisa que vai incomodar: a humildade que te mantém invisível não é virtude. É prejuízo — seu e do paciente.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>A gente foi treinado pra achar bonito o médico discreto, que não se mostra, que espera ser descoberto. Aí você fica anos esperando o reconhecimento chegar. E ele não chega, porque ninguém sabe que você existe.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Humildade de verdade não é se esconder. É reconhecer que o que você sabe fazer pode transformar a vida de muita gente — e que esconder isso é que é egoísmo, não o contrário.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Aparecer com verdade é serviço. Cada paciente que te encontra é alguém que você passa a poder cuidar.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você se esconde achando que é humilde, comenta <b>EU QUERO</b> — quero te mostrar no círculo a diferença entre humildade e invisibilidade.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Humildade não é se esconder."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Esconder o que você sabe fazer não é humildade. É deixar de cuidar de quem precisava te encontrar. 👨‍⚕️ Comenta EU QUERO. #medicina #cirurgiao #autoridade</div></div>
+</div>
+
+<div class="day">14/06 · Domingo</div>
+<div class="reel patrick" data-who="patrick" data-wk="s1">
+  <span class="who patrick">🎬 Patrick · Story-série (4 stories)</span>
+  <h3>"A culpa de cobrar que aparece no domingo."</h3>
+  <div class="stories">
+    <div>Domingo. Você devia estar descansando. Mas tem um pensamento que não larga o cirurgião justo no dia de folga 👇</div>
+    <div>É a culpa. A sensação de que, se você quer ganhar mais, tá traindo a medicina. De que querer prosperar é ser ganancioso.</div>
+    <div>Vou te dizer com todas as letras: essa culpa não é sua. Ela foi plantada em você. E tá te custando caro — em dinheiro, em tempo, em paz.</div>
+    <div>Essa semana eu abri um círculo de melhores amigos aqui pra falar disso sem filtro. Responde com <b>EU QUERO</b> que eu te coloco. 💚</div>
+  </div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s1">
+  <span class="who mateus">🎬 Mateus · Maior Erro · 🦅 Águia</span>
+  <h3>"Trabalhar mais nunca foi o plano. Era pra ser liberdade."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Quando eu entrei na medicina, trabalhar mais não era o plano. O plano era liberdade. Em algum momento eu inverti tudo — e nem vi.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Eu colecionava plantão, enfileirava cirurgia, dizia sim pra tudo. Achava que era dedicação. Até o dia em que meu filho dormiu me esperando e eu cheguei com ele já no sono. De novo. Aquilo me quebrou.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Percebi que tinha trocado a vida que eu queria pela agenda que me deram. Mais trabalho não me deu mais liberdade — me deu mais ausência. O dinheiro até voltava. O tempo, não.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Hoje eu opero menos, ganho mais e estou mais presente. Porque reorganizei o negócio, em vez de só me esforçar mais dentro dele.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você trocou a liberdade pela agenda lotada, comenta <b>EU QUERO</b>. Quero te mostrar no círculo como desfiz esse nó.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"O dinheiro volta. O tempo, não."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Mais cirurgia não é mais liberdade. Às vezes é só mais ausência. 👨‍⚕️ Comenta EU QUERO. #medicina #cirurgiao #qualidadedevida</div></div>
+</div>
+
+<!-- ============ SEMANA 2 ============ -->
+<span class="phase">Semana 2 · Provar<small>15–21/jun · matemática, cases e autoridade · começa a semear "tem algo chegando"</small></span>
+
+<div class="day">15/06 · Segunda</div>
+<div class="reel patrick" data-who="patrick" data-wk="s2">
+  <span class="who patrick">🎬 Patrick · Matemática brutal · 🦅 Urubu</span>
+  <h3>"Opera 30 vezes no mês. Sobra quanto?"</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Deixa eu fazer uma conta com você que talvez te tire o sono hoje.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Você opera, digamos, 30 vezes no mês. Cada procedimento pelo convênio te paga uma fração do que vale — e ainda glosa, atrasa, parcela. Tira aluguel, equipe, imposto, material. No fim do mês sobra quanto? Pra muito cirurgião que eu atendo, sobra quase nada. Ele opera 30 vezes pra, no fundo, pagar pra trabalhar.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Agora inverte: e se você operasse 10 vezes, particular, pelo valor que de fato vale o seu trabalho? Menos cirurgia, menos desgaste, mais margem. A conta que parece impossível é só uma questão de quem te paga.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Não é trabalhar mais. Quase nunca é trabalhar mais. É trocar o pagador.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se essa conta bateu, comenta <b>EU QUERO</b> que eu te coloco no círculo — é lá que eu abro como se faz essa virada na prática.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Opera 30. Sobra quanto?"</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">A conta do convênio raramente fecha. Não é volume que falta — é o pagador certo. Comenta EU QUERO. #cirurgiao #faturamentomedico #saiadoconvenio</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s2">
+  <span class="who mateus">🎬 Mateus · Case de mentorado · 🦉 Gavião</span>
+  <h3>"Ele tinha medo do próprio preço."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Um cirurgião que eu acompanho me disse uma frase que eu nunca esqueci: "Mateus, eu tinha medo do meu próprio preço."</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Cirurgião excelente, interior do Brasil. Excelente. Mas toda vez que ia falar o valor, a voz tremia, e ele já entregava o desconto antes do paciente pedir.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>A gente trabalhou a postura, o jeito de apresentar o valor, a segurança na consulta. o jogo virou. Mesma mão, mesmo bisturi — outra postura.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>O preço dele nunca foi o problema. O medo do preço era.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você tem medo do seu próprio preço, comenta <b>EU QUERO</b> — te coloco no círculo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Ele tinha medo do próprio preço."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">O maior obstáculo não é o paciente. É o medo do médico de falar quanto vale. 👨‍⚕️ Comenta EU QUERO. #cirurgiao #casereal #medicina</div></div>
+</div>
+
+<div class="day">16/06 · Terça</div>
+<div class="reel patrick" data-who="patrick" data-wk="s2">
+  <span class="who patrick">🎬 Patrick · Tutorial de Pitch · 🦉 Gavião</span>
+  <h3>"Construa o valor ANTES do preço."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Vou te dar o roteiro da consulta que faz o paciente parar de perguntar o preço e começar a perguntar quando pode operar.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>O erro da maioria: o cirurgião explica o procedimento e, no fim, solta o preço seco, no susto. Aí o preço vira a única coisa que o paciente tem pra avaliar. E o que sobra pra ele fazer? Comparar e pechinchar.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Inverte a ordem. Primeiro você constrói o valor: o que tá em jogo na vida dele, o que muda depois, por que VOCÊ e não outro. Só depois, com o valor já construído, vem o investimento. Quando o paciente entende o que ganha, o preço para de ser caro.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Preço só é caro quando o valor não foi construído antes. Essa é a regra.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Quer o roteiro completo da consulta? Comenta <b>EU QUERO</b> que eu abro no círculo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Construa o valor ANTES do preço."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">O paciente só acha caro quando você não construiu o valor antes. Inverta a ordem da consulta. Comenta EU QUERO. #cirurgiao #consultorio #medicina</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s2">
+  <span class="who mateus">🎬 Mateus · Matemática brutal · 🦆 Pato</span>
+  <h3>"1 paciente particular = 8 de convênio."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Quanto vale, de verdade, um paciente particular? Faz a conta comigo — ela assusta.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Pra receber o que um único paciente particular te paga, você precisa atender quantos do convênio? Oito? Dez? Cada um deles toma o mesmo tempo, o mesmo desgaste, a mesma sala — e te paga uma fração. Você se exauriu pra ganhar o de um.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Não é sobre desprezar quem precisa de convênio. É sobre perceber que a sua agenda tem um custo. Lotar de procedimento mal pago é abrir mão do tempo que daria pra atender — e cuidar melhor — de quem valoriza.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Um paciente particular bem atendido pode valer oito. A diferença não é ganância. É matemática e é tempo de vida.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se essa conta nunca tinha te ocorrido, comenta <b>EU QUERO</b> — te levo pro círculo de médico pra médico.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"1 particular = 8 de convênio."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Faz a conta de quantos pacientes de convênio cabem em um particular. O tempo é o mesmo. 👨‍⚕️ Comenta EU QUERO. #cirurgiao #medicina #gestao</div></div>
+</div>
+
+<div class="day">17/06 · Quarta</div>
+<div class="reel patrick" data-who="patrick" data-wk="s2">
+  <span class="who patrick">🎬 Patrick · Autoridade/Promessa · 🦉</span>
+  <h3>"Referência se constrói. Em meses, não anos."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Em seis meses, com método, um cirurgião comum vira a referência paga da cidade dele. Eu vou te mostrar por quê.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>A maioria acha que virar referência leva anos, sorte, ou nascer com jeito pra aparecer. Então nem começa. Fica esperando o reconhecimento cair do céu enquanto continua refém da agenda de convênio.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Mas autoridade não é talento — é construção. Posicionamento claro, presença certa, jeito de cobrar e de se apresentar. Quando você organiza isso, em poucos meses o paciente passa a te procurar pelo nome, não pela lista do plano.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Não é sobre se tornar famoso. É sobre se tornar a escolha óbvia pra quem precisa do que você faz.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Quer ver o caminho dos 6 meses? Comenta <b>EU QUERO</b> e entra no círculo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Referência se constrói. Em meses, não anos."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Autoridade médica não é dom. É método. E cabe em meses, não décadas. Comenta EU QUERO. #autoridademedica #cirurgiao #medicina</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s2">
+  <span class="who mateus">🎬 Mateus · Case de mentorado · 🦅 Águia</span>
+  <h3>"Ele queria estar em casa pro jantar."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Esse cirurgião me disse algo que eu não esqueço: "Mateus, eu não quero faturar mais. Eu quero estar em casa pro jantar."</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Cirurgião excelente, interior do Brasil. Operava demais, agenda sem fim, presente em tudo menos na própria casa.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>A gente não foi atrás de mais cirurgia. Foi atrás de reorganizar pra ele operar melhor e menos. o resultado veio. Hoje ele opera menos e vive mais.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Prosperar não é encher mais a agenda. Às vezes é o contrário.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se o que você quer é tempo, não só dinheiro, comenta <b>EU QUERO</b> — te levo pro círculo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Ele queria estar em casa pro jantar."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Nem todo cirurgião quer faturar mais. Muitos só querem o tempo de volta. Dá pra ter os dois. 👨‍⚕️ Comenta EU QUERO. #cirurgiao #qualidadedevida</div></div>
+</div>
+
+<div class="day">18/06 · Quinta</div>
+<div class="reel patrick" data-who="patrick" data-wk="s2">
+  <span class="who patrick">🎬 Patrick · Ranking · 🦉 Gavião</span>
+  <h3>"5 práticas. Nenhuma é técnica."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Tem 5 práticas que separam o cirurgião que cobra com firmeza do que pede desculpa pelo próprio preço. Anota.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Quem pede desculpa: solta o preço por último e no susto, justifica demais, dá desconto na primeira cara feia, deixa a secretária fechar, e some quando o paciente some.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Quem cobra com firmeza faz o oposto: <b>1</b> — constrói o valor antes do preço. <b>2</b> — fala o número olhando no olho, sem justificar. <b>3</b> — segura o silêncio depois de falar. <b>4</b> — não dá desconto, oferece condição. <b>5</b> — assume a venda em vez de terceirizar.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Repara: nenhuma dessas 5 é sobre técnica cirúrgica. São todas sobre postura. E postura se treina.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Quer destrinchar cada uma das 5? Comenta <b>EU QUERO</b> que eu abro no círculo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"5 práticas. Nenhuma é técnica."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">As 5 práticas que separam quem cobra de quem se desculpa — e nenhuma é sobre o bisturi. Comenta EU QUERO. #cirurgiao #precificacao #postura</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s2">
+  <span class="who mateus">🎬 Mateus · Fórmula Instagram · 🦆 Pato</span>
+  <h3>"Vitrine não atrai. Posicionamento sim."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Seu Instagram pode ser o que faz o cirurgião invisível virar a autoridade da cidade — ou pode ser só um álbum de fotos que ninguém vê.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>A maioria dos médicos trata o perfil como obrigação: posta de vez em quando, mostra diploma, repassa post genérico de saúde. Resultado: parece todo mundo, não atrai ninguém, e o paciente continua sem saber por que escolher você.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Um perfil que constrói autoridade faz três coisas: mostra o seu jeito de cuidar (não só o procedimento), educa o paciente certo, e deixa claro o seu posicionamento. Aí o perfil deixa de ser vitrine e vira porta de entrada.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Não precisa viralizar. Precisa que o paciente certo, ao te achar, entenda em 10 segundos por que é você.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Quer a estrutura desse perfil? Comenta <b>EU QUERO</b> — mostro de médico pra médico no círculo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Vitrine não atrai. Posicionamento sim."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Seu perfil não precisa viralizar. Precisa fazer o paciente certo entender por que é você. 👨‍⚕️ Comenta EU QUERO. #marketingmedico #cirurgiao #instagrammedico</div></div>
+</div>
+
+<div class="day">19/06 · Sexta · 🤝 Collab</div>
+<div class="reel dupla" data-who="dupla" data-wk="s2">
+  <span class="who dupla">🤝 Patrick + Mateus · A dupla como prova</span>
+  <h3>"O vendedor que respeita o médico + o médico que venceu."</h3>
+  <div class="line"><span class="nm">Mateus:</span> Patrick, por que funciona a gente dois juntos? Você não é médico.</div>
+  <div class="line"><span class="nm">Patrick:</span> Justamente por isso. Eu passei a vida ajudando gente excelente a ser reconhecida pelo que vale. Você é o cirurgião que viveu a dor na pele e venceu. Eu trago o método de valor; você traz a verdade de quem operou e quebrou junto.</div>
+  <div class="line"><span class="nm">Mateus:</span> Quando um cirurgião fala comigo, ele sabe que eu já chorei no corredor do hospital sem entender por que trabalhava tanto e sobrava tão pouco.</div>
+  <div class="line"><span class="nm">Patrick:</span> E quando ele fala comigo, sabe que eu não vou romantizar a pobreza dele. Eu respeito demais a medicina pra deixar um médico desse quebrado.</div>
+  <div class="line"><span class="nm">Mateus:</span> O vendedor que respeita o médico, e o médico que venceu. É essa dupla.</div>
+  <div class="line"><span class="nm">CTA (Patrick):</span> Se você quer essa dupla do seu lado, comenta <b>EU QUERO</b> — tem coisa grande chegando, e o círculo vê primeiro.</div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Um vendedor que respeita a medicina + um cirurgião que venceu a dor. Essa é a dupla. Comenta EU QUERO. #cirurgiao #mentoriamedica #medicina</div></div>
+</div>
+
+<div class="day">20/06 · Sábado</div>
+<div class="reel patrick" data-who="patrick" data-wk="s2">
+  <span class="who patrick">🎬 Patrick · Case de mentorado · 🦆 Pato</span>
+  <h3>"O melhor da cidade. Que ninguém via."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Tinha um cirurgião que era, disparado, o melhor da especialidade na cidade dele. E quase ninguém sabia.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Cirurgião excelente, interior do Brasil. Técnica impecável, zero presença. Vivia da indicação que pingava e do convênio. Acreditava que "se aparecer é deselegante".</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>A gente trabalhou posicionamento e presença — sem novela, com verdade. o resultado veio. O melhor da cidade finalmente passou a ser reconhecido como o melhor da cidade.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>O talento já estava lá o tempo todo. Faltava deixar o paciente certo enxergar.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você é o melhor que ninguém conhece, comenta <b>EU QUERO</b> — entra no círculo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"O melhor da cidade. Que ninguém via."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Talento escondido não cuida de ninguém. Aparecer com verdade é serviço. Comenta EU QUERO. #cirurgiao #autoridademedica</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s2">
+  <span class="who mateus">🎬 Mateus · Maior Erro · 🦉 Gavião</span>
+  <h3>"Você deixou sua clínica na mão de quem não paga seus boletos."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Um dos erros mais caros que eu cometi foi entregar o crescimento da minha clínica pra uma agência de marketing. E eu sei que você talvez esteja fazendo isso agora.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Eu paguei caro, todo mês, pra gente que nunca tinha pisado num consultório, não entendia nada de paciente, e me entregava "leads" que não fechavam. O dinheiro da minha clínica ia embora na mão de quem não pagava os meus boletos.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>O problema não era falta de anúncio. Era que ninguém tinha arrumado a casa por dentro — o posicionamento, o jeito de cobrar, a consulta. Marketing em cima de operação quebrada só queima dinheiro mais rápido.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Você não tem um problema de agência. Você tem um problema de estrutura. Resolve a estrutura e o paciente certo chega.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você já jogou dinheiro fora com agência, comenta <b>EU QUERO</b> — te levo pro círculo de médico pra médico.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Sua clínica na mão de quem não paga seus boletos."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Marketing em cima de operação quebrada é dinheiro queimado mais rápido. Arruma a casa primeiro. 👨‍⚕️ Comenta EU QUERO. #cirurgiao #gestaomedica #marketing</div></div>
+</div>
+
+<div class="day">21/06 · Domingo</div>
+<div class="reel patrick" data-who="patrick" data-wk="s2">
+  <span class="who patrick">🎬 Patrick · Story-série (4 stories)</span>
+  <h3>"O que eu diria pro cirurgião com medo de prosperar."</h3>
+  <div class="stories">
+    <div>Domingo de novo. E se você é cirurgião, talvez sinta de novo aquele aperto: "será que querer ganhar bem me faz pior médico?" 👇</div>
+    <div>Eu vou te dizer o que eu diria olhando no seu olho: o medo de prosperar não te faz mais ético. Faz você menos capaz de cuidar.</div>
+    <div>Médico tranquilo financeiramente atende com calma, estuda mais, escolhe melhor os casos. Médico apertado vive no susto. A prosperidade serve o paciente também.</div>
+    <div>Tô abrindo um círculo de melhores amigos pra falar disso sem máscara. Responde <b>EU QUERO</b> que eu te coloco. 💚</div>
+  </div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s2">
+  <span class="who mateus">🎬 Mateus · Contraintuitivo · 🦅 Águia</span>
+  <h3>"O tempo volta? Não. O dinheiro, sim."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Te falaram que dinheiro não é tudo. Verdade. Mas ninguém te avisou que o tempo é a única coisa que o dinheiro não compra de volta.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Você adia. "Quando as contas estabilizarem, eu tiro férias. Quando a agenda afrouxar, eu vejo meu filho crescer." Aí passam os anos. O dinheiro até vai e volta. Os aniversários perdidos, não.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Reorganizar o seu negócio não é sobre ganância. É sobre comprar de volta a única coisa que não tem reposição: o seu tempo. E pra isso, sim, você precisa de previsibilidade financeira.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>O dinheiro volta. O tempo com quem você ama, não. Prosperar é o que te devolve os dois.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você anda trocando tempo por agenda lotada, comenta <b>EU QUERO</b> — te levo pro círculo.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"O dinheiro volta. O tempo, não."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">A única coisa que o dinheiro não compra de volta é o tempo. Por isso vale organizar o negócio. 👨‍⚕️ Comenta EU QUERO. #cirurgiao #tempo #qualidadedevida</div></div>
+</div>
+
+<!-- ============ SEMANA 3 ============ -->
+<span class="phase">Semana 3 · Convidar<small>22–27/jun · anúncio, inscrição, escassez, last call · CTA: inscrever no desafio</small></span>
+
+<div class="day">22/06 · Segunda · 📣 Anúncio</div>
+<div class="reel patrick" data-who="patrick" data-wk="s3">
+  <span class="who patrick">🎬 Patrick · Autoridade/Anúncio</span>
+  <h3>"Dia 28 começa o desafio. Não fica de fora."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Tá marcado: dia 28 começa o Desafio Cirurgião Particular Premium. E hoje eu te explico por que você não pode ficar de fora.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Faz semanas que eu falo aqui sobre a vergonha de cobrar, o medo do preço, a invisibilidade, a agenda que lota e não sobra. Se algum desses vídeos te cutucou, é porque essa dor é sua. E dor que a gente só reconhece, mas não trata, vira mais 5, 10 anos iguais.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>O desafio são 5 noites, ao vivo, comigo e com o Dr. Mateus, pra tratar isso de uma vez: como você cobra o que vale, aparece e prospera sem trair a medicina. De graça pra quem se inscrever.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Não é palestra motivacional. É método. O mesmo que já virou a chave de dezenas de cirurgiões.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Comenta <b>EU QUERO</b> que eu te coloco no círculo e te mando o link de inscrição antes de todo mundo. Dia 28. Não fica de fora.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"28/jun · 5 noites · ao vivo · gratuito"</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Dia 28 começa o Desafio Cirurgião Particular Premium. 5 noites ao vivo sobre cobrar o que você vale. Comenta EU QUERO pro link. #desafiocpp #cirurgiao #medicina</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s3">
+  <span class="who mateus">🎬 Mateus · Direto/pra quem é</span>
+  <h3>"Não é pra todo mundo."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Antes de você se inscrever no desafio, deixa eu ser honesto: ele não é pra todo mundo.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Não é pra quem tá confortável vivendo de convênio e acha que tá tudo bem. Não é pra quem quer fórmula mágica de ficar rico sem mexer na postura. E não é pra quem acha que falar de dinheiro é coisa de médico ganancioso.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Agora, se você é cirurgião, é excelente no que faz, e tá cansado de não ser reconhecido — nem financeiramente, nem como autoridade — pelo que vale, então o desafio foi feito pra você. É de médico pra médico, com método e verdade.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Eu vou estar lá as 5 noites, de igual pra igual com você. Não como guru. Como o cirurgião que viveu essa dor e saiu dela.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se você se reconheceu, comenta <b>EU QUERO</b> que a gente te coloca no círculo e manda o link. Dia 28.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Não é pra todo mundo."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">O desafio não é pra todo mundo. É pro cirurgião excelente cansado de não ser reconhecido pelo que vale. 👨‍⚕️ Comenta EU QUERO. #desafiocpp #cirurgiao</div></div>
+</div>
+
+<div class="day">23/06 · Terça</div>
+<div class="reel patrick" data-who="patrick" data-wk="s3">
+  <span class="who patrick">🎬 Patrick · Matemática</span>
+  <h3>"Quanto te custa travar no preço? Por ano?"</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>O que você vai aprender em 5 noites de graça pode ser a diferença de seis dígitos no seu ano. Sem exagero — é conta.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Pensa: quanto custa pra você, hoje, cada paciente que vai embora porque você travou no preço? Cada desconto automático? Cada mês refém do convênio? Some isso ao longo de um ano. Esse é o tamanho do que a sua postura atual tá te custando.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Nas 5 noites a gente ataca exatamente esses pontos de vazamento: o medo do preço, a falta de posicionamento, a consulta que não converte. Tapar esses furos, num ano, é seis dígitos de diferença.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Não é sobre cobrar mais por cobrar. É sobre parar de deixar dinheiro — e pacientes — na mesa todo mês.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Comenta <b>EU QUERO</b> que eu te mando o link e te coloco no círculo. Dia 28, 20h.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Quanto te custa travar no preço? Por ano?"</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Some o que sua postura atual te custa em um ano. Esse é o tamanho da virada. Comenta EU QUERO. #desafiocpp #faturamentomedico</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s3">
+  <span class="who mateus">🎬 Mateus · Case / prova social</span>
+  <h3>"Eles começaram onde você tá."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Sabe quem são hoje os cirurgiões que eu acompanho de perto? Muitos começaram exatamente onde você tá agora: assistindo um desafio, em dúvida se valia a pena.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Eles também travavam no preço, viviam de convênio, achavam que não era pra eles. A diferença é que, num momento, decidiram não ficar só assistindo de fora.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Hoje são referência nas cidades deles. Mesma dor que a sua, há alguns meses. A virada começou com uma decisão de entrar.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Quem só assiste continua igual. Quem entra, muda. A diferença nunca foi talento — foi decisão.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Dia 28 começa. Comenta <b>EU QUERO</b> que a gente te coloca no círculo e manda o link. Não assiste de fora a virada que podia ser sua.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Eles começaram onde você tá."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Quem hoje virou a chave começou exatamente onde você tá: em dúvida, assistindo. A diferença foi entrar. 👨‍⚕️ Comenta EU QUERO. #desafiocpp #cirurgiao</div></div>
+</div>
+
+<div class="day">24/06 · Quarta · 🤝 Collab</div>
+<div class="reel dupla" data-who="dupla" data-wk="s3">
+  <span class="who dupla">🤝 Patrick + Mateus · Convite</span>
+  <h3>"5 noites, ao vivo, os dois juntos."</h3>
+  <div class="line"><span class="nm">Patrick:</span> É oficial: dia 28 começa o Desafio Cirurgião Particular Premium. Cinco noites, ao vivo, eu e o Mateus juntos.</div>
+  <div class="line"><span class="nm">Mateus:</span> Cinco noites sobre uma coisa só: como você cobra o que vale, aparece e prospera — sem trair o que te trouxe pra medicina.</div>
+  <div class="line"><span class="nm">Patrick:</span> Não é curso de marketing. Não é fórmula mágica. É permissão. Permissão pra ser um médico extraordinário e próspero ao mesmo tempo.</div>
+  <div class="line"><span class="nm">Mateus:</span> Eu vou estar lá como médico, de igual pra igual com você. O Patrick, com o método. Os dois, todas as noites.</div>
+  <div class="line"><span class="nm">Patrick:</span> É de graça pra quem se inscrever. E quem tá no nosso círculo de melhores amigos já recebeu o link antes.</div>
+  <div class="line"><span class="nm">CTA (Mateus):</span> Comenta <b>EU QUERO</b> que a gente te coloca no círculo e te manda o link. Te espero na noite 1.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"28/jun · 5 noites · ao vivo · gratuito"</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Começa dia 28. 5 noites ao vivo sobre cobrar o que você vale sem trair a medicina. Gratuito. Comenta EU QUERO pro link. #desafiocpp #cirurgiao #medicina</div></div>
+</div>
+
+<div class="day">25/06 · Quinta</div>
+<div class="reel patrick" data-who="patrick" data-wk="s3">
+  <span class="who patrick">🎬 Patrick · Contraintuitivo</span>
+  <h3>"Não é curso de marketing. É permissão."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Esse desafio não é mais um curso de marketing médico. E é exatamente por isso que ele funciona.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Você já viu de tudo: curso de tráfego, de Instagram, de reels, de funil. Comprou alguns. E continua travando na hora de falar o preço, continua refém do convênio. Por quê? Porque o seu problema nunca foi falta de marketing.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>O seu problema é uma crença: a de que médico de verdade não cobra, que dinheiro é sujo, que prosperar é trair o chamado. Nenhum curso de tráfego resolve isso. O que resolve é permissão. E é disso que são as 5 noites.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Marketing em cima de quem tem vergonha de cobrar não funciona. Primeiro a permissão, depois a estratégia.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Comenta <b>EU QUERO</b> que eu te coloco no círculo e mando o link. Dia 28 — vem pela raiz, não pela superfície.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Não é marketing. É permissão."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Você não precisa de mais um curso de tráfego. Precisa de permissão pra cobrar o que vale. Comenta EU QUERO. #desafiocpp #cirurgiao #medicina</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s3">
+  <span class="who mateus">🎬 Mateus · Maior Erro</span>
+  <h3>"Assistir de fora também é uma escolha."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Deixa eu te falar do erro mais silencioso — e mais caro — que eu vejo cirurgião cometer. É o erro de quem assiste tudo de fora.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Ele acompanha os vídeos, concorda com tudo, salva os posts, pensa "isso sou eu mesmo". E aí... não faz nada. Espera o momento perfeito, que nunca chega. Mais um ano igual passa.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Eu fui esse cara. Concordava com tudo e não mudava nada, porque mudar dava medo. Até entender que ficar parado também era uma escolha — e a mais cara de todas.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>A diferença entre quem virou a chave e quem continua igual nunca foi informação. Foi a decisão de sair da arquibancada.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Dia 28 começa o desafio. Comenta <b>EU QUERO</b> e entra no círculo. Não seja o que concorda com tudo e não muda nada.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Assistir de fora também é uma escolha."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">O erro mais caro é concordar com tudo e não mudar nada. Sai da arquibancada. 👨‍⚕️ Comenta EU QUERO. #desafiocpp #cirurgiao</div></div>
+</div>
+
+<div class="day">26/06 · Sexta · ⏳ Last call</div>
+<div class="reel patrick" data-who="patrick" data-wk="s3">
+  <span class="who patrick">🎬 Patrick · Autoridade/Last call</span>
+  <h3>"Faltam 2 dias. A indecisão é que sai cara."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Faltam 2 dias. E eu preciso te falar uma coisa direta: quem entra agora chega na noite 1 do zero — no lugar certo.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Eu sei que você adia. É o que cirurgião faz: "depois eu vejo", "esse mês tá corrido", "ano que vem". Mas o ano que vem é construído da decisão de hoje. E daqui a 2 dias começa algo que pode mudar o seu próximo ano inteiro.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>Não custa nada entrar. Custa caro ficar de fora — mais um ano travando no preço, refém da agenda, invisível. A inscrição é gratuita. A indecisão é que sai cara.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Quem decide hoje chega inteiro na noite 1. Quem deixa pra ver depois, normalmente não vê.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Comenta <b>EU QUERO</b> agora que eu te coloco no círculo e mando o link. Faltam 2 dias.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Faltam 2 dias. A indecisão é que sai cara."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">Faltam 2 dias. A inscrição é de graça — ficar de fora é que custa mais um ano igual. Comenta EU QUERO. #desafiocpp #cirurgiao</div></div>
+</div>
+<div class="reel mateus" data-who="mateus" data-wk="s3">
+  <span class="who mateus">🎬 Mateus · Direto</span>
+  <h3>"Quem você vai ser depois de domingo?"</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>Última chamada. Quero te apresentar o cirurgião que você pode ser depois de domingo.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>O cirurgião de hoje talvez ainda trave no preço, dê desconto no susto, viva refém do convênio e da agenda, e sinta aquela culpa de querer mais.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>O cirurgião de depois de domingo olha no olho do paciente e fala o valor sem tremer, escolhe melhor os casos, prospera sem culpa e ainda volta pra casa pro jantar. A diferença entre os dois é 5 noites e uma decisão.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Eu já fiz essa travessia. E te garanto: o cirurgião do outro lado dorme melhor.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Dia 28, 20h. Comenta <b>EU QUERO</b> que a gente te coloca no círculo e manda o link. Vem conhecer quem você pode ser.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Quem você vai ser depois de domingo?"</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">A diferença entre o cirurgião de hoje e o de depois de domingo é 5 noites e uma decisão. 👨‍⚕️ Comenta EU QUERO. #desafiocpp #cirurgiao</div></div>
+</div>
+
+<div class="day">27/06 · Sábado · 🔔 Véspera</div>
+<div class="reel patrick" data-who="patrick" data-wk="s3">
+  <span class="who patrick">🎬 Patrick · Véspera (solo)</span>
+  <h3>"Amanhã, 20h. Te espero."</h3>
+  <div class="blk"><span class="tag t-gancho">Gancho 3s</span>É amanhã. Domingo, 20h, começa o Desafio Cirurgião Particular Premium. E eu quero te esperar ao vivo.</div>
+  <div class="blk"><span class="tag t-ferida">Ferida</span>Talvez você tenha passado semanas se reconhecendo nesses vídeos e adiando a decisão. Amanhã é a hora de parar de só se reconhecer e começar a tratar.</div>
+  <div class="blk"><span class="tag t-virada">Virada</span>A noite 1 é sobre identidade — sobre largar de vez a vergonha de cobrar que enfiaram em você. Quem assiste do começo sai com outra cabeça sobre o próprio valor.</div>
+  <div class="blk"><span class="tag t-prova">Prova</span>Eu e o Dr. Mateus vamos estar lá as 5 noites, inteiros, por você. Só falta você aparecer.</div>
+  <div class="blk"><span class="tag t-cta">CTA</span>Se ainda não se inscreveu, comenta <b>EU QUERO</b> agora que eu mando o link. Amanhã, 20h. Não chega atrasado na sua própria virada.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Amanhã, 20h. Te espero."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">É amanhã. 20h. Noite 1 é sobre largar a vergonha de cobrar. Te espero ao vivo. Comenta EU QUERO. #desafiocpp #cirurgiao</div></div>
+</div>
+<div class="reel dupla" data-who="dupla" data-wk="s3">
+  <span class="who dupla">🤝 Patrick + Mateus · Véspera</span>
+  <h3>"Não chega atrasado na sua própria virada."</h3>
+  <div class="line"><span class="nm">Patrick:</span> É amanhã. Domingo, 20h, começa o desafio. Mateus, o que o cara que entra amanhã pode esperar?</div>
+  <div class="line"><span class="nm">Mateus:</span> Vai começar incomodando. A noite 1 é sobre identidade — sobre essa vergonha de cobrar que ninguém nunca te deu permissão de largar. Vem com a mente aberta.</div>
+  <div class="line"><span class="nm">Patrick:</span> Cada noite abre uma chave. E a partir da segunda, a gente abre 8 vagas por noite pra um diagnóstico individual, comigo e com o Mateus, olhando o seu caso.</div>
+  <div class="line"><span class="nm">Mateus:</span> Quem assiste da noite 1 sai outro cirurgião. Eu garanto.</div>
+  <div class="line"><span class="nm">Patrick:</span> Se ainda não se inscreveu, o link tá aqui e no círculo. Não chega atrasado na sua própria virada.</div>
+  <div class="line"><span class="nm">CTA (Mateus):</span> Comenta <b>PRESENÇA</b> que eu sei que você vai estar lá. Amanhã, 20h, ao vivo, os dois.</div>
+  <div class="onscreen">📺 Texto na tela: <b>"Amanhã, 20h. Sua virada começa."</b></div>
+  <div class="legenda"><button class="copy">copiar</button><div class="lbl">Legenda</div><div class="cap">É amanhã. 20h. Noite 1. Não chega atrasado na sua própria virada. Comenta PRESENÇA. #desafiocpp #cirurgiao</div></div>
+</div>
+
+<footer>Mentoria Cirurgião Particular Premium · Roteiros Orgânicos (20 dias) · 08/06–27/06/2026 · Patrick Suyti + Dr. Mateus</footer>
+</div>
+
+<script>
+  var pf='all', wf='all';
+  function apply(){
+    document.querySelectorAll('.reel').forEach(function(r){
+      var okP = pf==='all' || r.dataset.who===pf;
+      var okW = wf==='all' || r.dataset.wk===wf;
+      r.classList.toggle('hide', !(okP&&okW));
+    });
+    document.querySelectorAll('.day, .phase').forEach(function(h){
+      var n=h.nextElementSibling, any=false;
+      while(n && !n.classList.contains('day') && !n.classList.contains('phase')){
+        if(n.classList.contains('reel') && !n.classList.contains('hide')) any=true;
+        n=n.nextElementSibling;
+      }
+      h.classList.toggle('hide', !any);
+    });
+  }
+  document.querySelectorAll('.frow.ppl button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.frow.ppl button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');pf=b.dataset.f;apply();
+  }});
+  document.querySelectorAll('.frow.wk button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.frow.wk button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');wf=b.dataset.w;apply();
+  }});
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.onclick=function(){
+      var t=btn.parentElement.querySelector('.cap').innerText;
+      navigator.clipboard.writeText(t).then(function(){btn.innerText='copiado ✓';setTimeout(function(){btn.innerText='copiar'},1500)});
+    };
+  });
+</script>
+</body>
+</html>
